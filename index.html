@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Fortress: Last Watch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="topbar">
+      <div class="brand"><b>FORTRESS</b><span>LAST WATCH</span></div>
+      <div class="stats">
+        <div class="stat"><small>WAVE</small><strong id="wave">1/8</strong></div>
+        <div class="stat"><small>CORE</small><strong id="core">100</strong></div>
+        <div class="stat"><small>SCRAP</small><strong id="scrap">420</strong></div>
+      </div>
+    </div>
+
+    <div id="crosshair"><i></i></div>
+
+    <div id="bottomLeft">
+      <div id="weaponLabel">ASSAULT RIFLE <b id="ammo">30</b><span>/ 180</span></div>
+      <div class="health"><span>ARMOR</span><div><i id="healthBar"></i></div><b id="health">100</b></div>
+    </div>
+
+    <div id="buildPanel">
+      <div class="panelTitle"><span>DEFENSE ARMORY</span><small id="buildHint">SELECT A TURRET</small></div>
+      <div class="cards">
+        <button class="card selected" data-type="gun" data-cost="80"><kbd>1</kbd><div class="icon gun">◆</div><strong>Sentinel</strong><small>80 SCRAP</small></button>
+        <button class="card" data-type="cannon" data-cost="150"><kbd>2</kbd><div class="icon cannon">◉</div><strong>Cannon</strong><small>150 SCRAP</small></button>
+        <button class="card" data-type="tesla" data-cost="220"><kbd>3</kbd><div class="icon tesla">ϟ</div><strong>Tesla</strong><small>220 SCRAP</small></button>
+      </div>
+    </div>
+
+    <div id="wavePanel"><small>NEXT WAVE</small><b id="waveTime">00:15</b></div>
+  </div>
+
+  <div id="startScreen" class="overlay">
+    <div class="titleBlock"><small>SECTOR 07 // EMERGENCY CHANNEL</small><h1>FORTRESS</h1><h2>LAST WATCH</h2></div>
+    <button id="startBtn">DEPLOY</button>
+    <p>WASD TO MOVE · MOUSE TO AIM · CLICK TO FIRE · 1–3 BUILD · R REPAIR</p>
+  </div>
+
+  <div id="gameOver" class="overlay hidden">
+    <div class="titleBlock"><small>CONNECTION LOST</small><h1 id="endTitle">CORE DESTROYED</h1></div>
+    <button id="restartBtn">REDEPLOY</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
